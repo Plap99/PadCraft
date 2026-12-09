@@ -3,6 +3,8 @@
 ## 1.1.0 — 2026-12-09
 
 - Actualiza Fabric para Minecraft Java 26.4 y sus herramientas de compilación.
+- Añade compilaciones Fabric y Forge para Minecraft Java 26.2.
+- Usa el mapeo de gamepad de GLFW en 26.2; SDL3 se usa en las versiones 26.3 y posteriores.
 - Adapta las pantallas y la navegación del mando a las nuevas APIs de Minecraft.
 - Forge conserva compatibilidad con Minecraft 26.3.
 

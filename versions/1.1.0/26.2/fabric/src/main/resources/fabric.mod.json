@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "padcraft",
+  "version": "${version}",
+  "name": "Padcraft",
+  "icon": "assets/padcraft/padcraft.png",
+  "description": "Soporte de mando para Minecraft Java.",
+  "authors": ["Padcraft"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.padcraft.fabric.PadcraftFabricClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

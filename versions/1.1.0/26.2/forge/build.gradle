@@ -1,0 +1,45 @@
+plugins {
+	id 'java'
+	id 'idea'
+	id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+group = 'com.padcraft'
+version = mod_version
+base.archivesName = 'padcraft-forge-26.2'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+sourceSets.main.java.srcDir '../common/src/main/java'
+sourceSets.main.java.srcDir '../common/src/client/java'
+sourceSets.main.resources.srcDir '../../../../common/src/main/resources'
+sourceSets.main.output.resourcesDir = sourceSets.main.java.classesDirectory.get().asFile
+
+minecraft {
+	runs {
+		configureEach {
+			workingDir = layout.projectDirectory.dir('run')
+			mods {
+				padcraft { source sourceSets.main }
+			}
+		}
+		client {}
+		server { args '--nogui' }
+	}
+}
+
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 25
+}
