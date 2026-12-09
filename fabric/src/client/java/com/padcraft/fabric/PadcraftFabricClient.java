@@ -25,9 +25,9 @@ public final class PadcraftFabricClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		GamepadControls.setBoundKeyProvider(KeyMappingHelper::getBoundKeyOf);
 		KeyMappingHelper.registerKeyMapping(PadcraftKeyMappings.OPEN_CONFIG);
-		HudElementRegistry.addFirst(Identifier.fromNamespaceAndPath("padcraft", "controller_camera"),
-				(graphics, deltaTracker) -> {
+		HudElementRegistry.addFirst(Identifier.fromNamespaceAndPath("padcraft", "controller_camera"), graphics -> {
 					Minecraft client = Minecraft.getInstance();
+					net.minecraft.client.DeltaTracker deltaTracker = client.getDeltaTracker();
 					GamepadControls.renderLook(client, deltaTracker);
 					actionHandler.renderMenuPointer(client, deltaTracker);
 					actionHandler.renderControllerToast(graphics, deltaTracker);

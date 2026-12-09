@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 1.1.0 — 2026-12-09
+
+- Actualiza Fabric para Minecraft Java 26.4 y sus herramientas de compilación.
+- Adapta las pantallas y la navegación del mando a las nuevas APIs de Minecraft.
+- Forge conserva compatibilidad con Minecraft 26.3.
+
 ## 1.0.0 — 2026-11-20
 
 - Primera versión estable de Padcraft para Minecraft Java 26.3.
