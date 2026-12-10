@@ -91,8 +91,8 @@ public final class GamepadMenuNavigation {
 				ScreenRectangle rect = focused.getRectangle();
 				moveCursorTo(client, screen, rect.left() + rect.width() / 2.0, rect.top() + rect.height() / 2.0);
 			}
-			if (!cursorMovedByStick && focused instanceof AbstractButton button && button.visible && button.active) {
-				button.onPress(new KeyEvent(InputConstants.KEY_RETURN, 0, 0));
+			if (!cursorMovedByStick && focused instanceof AbstractButton button && button.isVisible() && button.active) {
+				button.onPress(new KeyEvent(InputConstants.KEY_RETURN, 0, 0, false));
 				screen.afterKeyboardAction();
 			} else if (!cursorOnSlider && (!(focused instanceof AbstractSliderButton) || cursorMovedByStick)) {
 				clickAt(screen, cursorX, cursorY);
@@ -105,7 +105,7 @@ public final class GamepadMenuNavigation {
 		if (!inContainer) updateMouseButton(screen, 1, secondaryDown);
 
 		if (!inContainer && secondaryDown && !cancelWasDown
-				&& screen.keyPressed(new KeyEvent(InputConstants.KEY_ESCAPE, 0, 0))) {
+				&& screen.keyPressed(new KeyEvent(InputConstants.KEY_ESCAPE, 0, 0, false))) {
 			screen.afterKeyboardAction();
 		}
 		cancelWasDown = secondaryDown;
@@ -172,8 +172,8 @@ public final class GamepadMenuNavigation {
 		MouseButtonEvent event = mouseEvent(0, x, y);
 		FocusTarget buttonTarget = findTargetAt(screen, x, y, AbstractButton.class);
 		if (buttonTarget != null && buttonTarget.widget() instanceof AbstractButton button
-				&& button.visible && button.active) {
-				button.onPress(new KeyEvent(InputConstants.KEY_RETURN, 0, 0));
+				&& button.isVisible() && button.active) {
+				button.onPress(new KeyEvent(InputConstants.KEY_RETURN, 0, 0, false));
 				focusTarget(screen, buttonTarget);
 				screen.afterKeyboardAction();
 				return;
@@ -194,7 +194,7 @@ public final class GamepadMenuNavigation {
 
 	private void sendDropKey(Minecraft client, Screen screen, int modifiers) {
 		for (int key = 0; key <= 348; key++) {
-			KeyEvent event = new KeyEvent(key, key, modifiers);
+			KeyEvent event = new KeyEvent(key, key, modifiers, false);
 			if (client.options.keyDrop.matches(event)) {
 				screen.keyPressed(event);
 				screen.afterKeyboardAction();
@@ -235,7 +235,7 @@ public final class GamepadMenuNavigation {
 		List<FocusTarget> targets = new ArrayList<>();
 		collectTargets(screen, new ArrayList<>(), targets);
 		for (FocusTarget target : targets) {
-			if (!(target.widget() instanceof AbstractWidget widget) || !widget.visible || !widget.active
+			if (!(target.widget() instanceof AbstractWidget widget) || !widget.isVisible() || !widget.active
 					|| target.widget() == focused) continue;
 			ScreenRectangle rect = target.widget().getRectangle();
 			double dx = rect.left() + rect.width() / 2.0 - originX;
@@ -272,7 +272,7 @@ public final class GamepadMenuNavigation {
 		slider.setFocused(false);
 		slider.setFocused(true);
 		for (int i = 0; i < SLIDER_STEPS_PER_REPEAT; i++) {
-			slider.keyPressed(new KeyEvent(direction, 0, 0));
+			slider.keyPressed(new KeyEvent(direction, 0, 0, false));
 		}
 		screen.afterKeyboardAction();
 		return true;
@@ -284,7 +284,7 @@ public final class GamepadMenuNavigation {
 			parents.add(container);
 			for (GuiEventListener child : container.children()) collectTargets(child, parents, targets);
 			parents.remove(parents.size() - 1);
-		} else if (node instanceof AbstractWidget widget && widget.visible && widget.active) {
+		} else if (node instanceof AbstractWidget widget && widget.isVisible() && widget.active) {
 			targets.add(new FocusTarget(node, List.copyOf(parents)));
 		}
 	}

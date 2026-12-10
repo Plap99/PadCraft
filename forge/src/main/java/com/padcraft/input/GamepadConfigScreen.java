@@ -1,7 +1,7 @@
 package com.padcraft.input;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -236,15 +236,15 @@ public final class GamepadConfigScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		int logoSize = Math.max(18, Math.round(30 * layoutScale()));
 		int logoX = 12;
 		var pose = graphics.pose();
 		pose.pushMatrix();
 		pose.translate(logoX, y(1));
 		pose.scale(logoSize / 256.0f, logoSize / 256.0f);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, LOGO, 0, 0, 0.0f, 0.0f, 256, 256, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, LOGO, 0, 0, 0.0f, 0.0f, 256, 256, 256, 256);
 		pose.popMatrix();
 		drawCenteredSmall(graphics, title.getString(), width / 2, y(3), 0xFFFFFFFF, 1.0f);
 		String status = listeningAction != null || listeningInventoryAction != null ? "Pulsa un botón del mando para asignarlo"

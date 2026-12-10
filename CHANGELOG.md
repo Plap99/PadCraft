@@ -15,3 +15,9 @@
 - Configuración de acciones, palancas, sensibilidad, zonas muertas e inversión de ejes.
 - Navegación de menús e inventarios con mando.
 - Aviso en pantalla al conectar o desconectar un mando.
+
+## 1.1.0 — Minecraft 26.4 Forge
+
+- Actualiza el módulo Forge a Minecraft 26.4 y Forge 67.0.0.
+- Ajusta navegación de mando y extracción del estado de render a las APIs 26.4.
+
