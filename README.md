@@ -18,7 +18,8 @@ La compatibilidad inicial cubre mandos que SDL reconoce como gamepads; controles
 
 - Fabric 26.4: Java 25, Fabric Loader 0.20.1 o posterior y Fabric API 0.169.2+26.4.
 - Fabric 26.2: Java 25, Fabric Loader 0.19.5 o posterior y Fabric API 0.161.1+26.2.
-- Forge 26.4: Java 25 y Forge 67.0.0 o posterior.\n- Forge 26.3: Java 25 y Forge 66.1.8 o posterior.
+- Forge 26.4: Java 25 y Forge 67.0.0 o posterior.
+- Forge 26.3: Java 25 y Forge 66.1.8 o posterior.
 - Forge 26.2: Java 25 y Forge 65.1.7 o posterior.
 - Es un mod de cliente. Descarga el JAR del loader que uses y colócalo en la carpeta `mods` de tu perfil.
 
